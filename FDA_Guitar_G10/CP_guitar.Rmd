@@ -47,7 +47,7 @@ date: "2026-02-16"
   }
 </style>
 
-#Introduction
+# Introduction
 
 This code aims to detect anomalies in audio recordings (from the data collection process explained in the document) of a guitar (specifically the E2 note) using Functional Data Analysis combined with Conformal Prediction. The general steps that it will follow are the following :
 
@@ -123,7 +123,7 @@ X_list_anom <- lapply(files_anom, wav_to_spectrum, cut_sec=cut_sec)
 X_anom <- do.call(rbind, X_list_anom[!sapply(X_list_anom, is.null)])
 ```
 
-#Exploratory Data Analysis
+# Exploratory Data Analysis
 
 Before modeling, let's visualize the functional data, using:
 
@@ -161,7 +161,7 @@ legend("topright",
        bty="n", cex=0.7)
 ```
 
-#Conformal Prediction
+# Conformal Prediction
 
 We have chosen the Conformal Prediction based on projections.
 
@@ -187,7 +187,7 @@ X2 <- X_matrix[idxs[(n_train+1):(n_train+n_calib)], ]
 X3 <- X_matrix[idxs[(n_train+n_calib+1):n], ]   
 ```
 
-#Dimensionality Reduction
+# Dimensionality Reduction
 
 Now we perform Functional Principal Component Analysis on the training set X1. We select the number of components K that explain at least 95% of the variance.
 
@@ -198,7 +198,7 @@ var_exp <- cumsum(pca_model$sdev^2) / sum(pca_model$sdev^2)
 K <- which(var_exp >= 0.95)[1]
 ```
 
-#Conformity scores
+# Conformity scores
 
 Now we assume the scores are distributed as a Multivariate Gaussian distro.We tried in general with a mixture of Gaussians but empirically
 we obtained the best results keeping a single Gaussian. Then,
@@ -233,7 +233,7 @@ lambda <- scores_sorted[k_index]
 # any observation that has density lower than lambda will be flagged as outlier
 ```
 
-#Constructing the Functional Band
+# Constructing the Functional Band
 
 To visualize the bands, we map lambda back to the functional domain. 
 Since the level curve of a Gaussian is an ellipsoid, we find the squared radius c^2, then we project the ellipsoid back to the function space to get the band width.
@@ -252,7 +252,7 @@ upper_band <- mu_func + band_width
 lower_band <- mu_func - band_width
 ```
 
-#Results and Validation
+# Results and Validation
 
 We plot the prediction band (blue area).
 -Test Data (Black lines): Should stay inside the band at least 90% of the time.
@@ -312,7 +312,7 @@ if(!is.null(X_anom)) {
 }
 # also the anomaly detection is good enough
 ```
-#Missed anomaly analysis
+# Missed anomaly analysis
 
 We isolate the missed anomaly to visualize if it falls within the band or if the multivariate score masked the local deviation.
 
