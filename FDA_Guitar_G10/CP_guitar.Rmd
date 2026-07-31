@@ -1,8 +1,52 @@
 ---
 title: "Conformal prediction on Guitar Recordings"
-output: html_document
+output: 
+  html_document:
+    theme: flatly
+    highlight: textmate
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    code_folding: show
 date: "2026-02-16"
 ---
+<style>
+  body {
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: #333;
+    background-color: #fafafa;
+  }
+  h1, h2, h3 {
+    color: #2c3e50;
+    font-weight: 600;
+  }
+  .container-fluid {
+    max-width: 900px;
+    background: #ffffff;
+    padding: 40px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+  }
+  #TOC {
+    background: #ffffff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    padding: 15px;
+  }
+  .list-group-item.active, .list-group-item.active:focus, .list-group-item.active:hover {
+    background-color: #2c3e50;
+    border-color: #2c3e50;
+  }
+</style>
+
 #Introduction
 
 This code aims to detect anomalies in audio recordings (from the data collection process explained in the document) of a guitar (specifically the E2 note) using Functional Data Analysis combined with Conformal Prediction. The general steps that it will follow are the following :

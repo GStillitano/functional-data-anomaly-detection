@@ -41,3 +41,6 @@ vignettes/*.pdf
 
 # Mac OS X hidden files
 .DS_Store
+
+*.pdf
+*.zip
