@@ -1,6 +1,6 @@
 # Functional Data Analysis & Conformal Prediction for Audio Anomaly Detection
 
-This repository contains a project that applies **Functional Data Analysis (FDA)** and **Conformal Prediction (CP)** to detect anomalies in audio recordings. Specifically, it analyzes recordings of a guitar playing the E2 note to automatically distinguish between clean, standard notes and notes played with intentional errors (anomalies).
+This repository contains a project that applies **Functional Data Analysis (FDA)** and **Conformal Prediction (CP)** to detect anomalies in audio recordings. Specifically, it analyzes recordings of a guitar playing the E2 note to automatically distinguish between clean, standard notes and notes played with intentional errors (anomalies - wrong note, muted note…).
 
 ## Project Overview
 
