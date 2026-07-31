@@ -13,12 +13,10 @@ The core methodology follows these steps:
 
 ## Repository Structure
 
-- **`Conformal prediction example.R`**: A standalone didactic example generating fictitious curves (e.g., human movement or sound), performing FPCA, and calculating Conformal Prediction bands using Kernel Density Estimation (KDE).
 - **`FDA_Guitar_G10/`**: The main working directory for the Guitar Anomaly Detection case study.
   - **`Code.R`**: The core R script containing the data pipeline, FDA modeling, Conformal Prediction logic, and visualization.
   - **`CP_guitar.Rmd` / `CP_guitar.html`**: An RMarkdown document and its HTML output providing a step-by-step narrative and exploratory data analysis (EDA) of the guitar dataset.
   - **`dataset/`**: Contains the raw `.wav` audio files. Clean recordings are at the root of the dataset folder, while anomalous recordings are in the `dataset/anomaly/` subdirectory.
-- **`.pdf` Files**: Reference materials, papers, and homework assignments related to Functional Data Analysis, projections onto ellipsoids, and Conformal Prediction.
 
 ## Requirements
 
@@ -26,7 +24,6 @@ To run the R scripts, the following packages are required:
 - `fda`: For Functional Data Analysis (basis creation, smoothing, FPCA).
 - `tuneR` & `seewave`: For audio loading and signal processing (FFT).
 - `mvtnorm`: For Multivariate Normal distribution density estimation.
-- `MASS`: For Kernel Density Estimation (`kde2d`) used in the standalone example.
 
 ## Results & Visualization
 
